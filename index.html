@@ -48,12 +48,56 @@
             color: var(--texto-oscuro);
             line-height: 1.7;
             overflow-x: hidden;
+            position: relative;
         }
 
         h1, h2, h3, .section-title {
             font-family: var(--fuente-titulo);
             color: var(--vino-elegante);
             font-weight: 700;
+        }
+
+        /* =========================================================
+           CORAZONES CAYENDO (BACKGROUND)
+           ========================================================= */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1; /* Detrás del contenido principal pero visible */
+        }
+
+        .falling-heart {
+            position: absolute;
+            top: -10vh;
+            color: var(--rosa-fuerte);
+            user-select: none;
+            animation-name: fall, sway;
+            animation-timing-function: linear, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0vh);
+            }
+            100% {
+                transform: translateY(110vh);
+            }
+        }
+
+        @keyframes sway {
+            0%, 100% {
+                margin-left: 0px;
+            }
+            50% {
+                margin-left: 30px;
+            }
         }
 
         /* =========================================================
@@ -121,12 +165,63 @@
         }
 
         /* =========================================================
-           CONTENEDOR PRINCIPAL
+           CONTENEDOR PRINCIPAL Y CONTADOR
            ========================================================= */
         .container {
             max-width: 900px;
             margin: 0 auto;
             padding: 60px 20px 100px 20px;
+            position: relative;
+            z-index: 2; /* Encima de los corazones */
+        }
+
+        .counter-card {
+            background: var(--blanco);
+            padding: 30px 20px;
+            border-radius: var(--radio-card);
+            box-shadow: var(--sombra-card);
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .counter-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--vino-elegante);
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .counter-item {
+            background: var(--rosa-soft);
+            padding: 15px 10px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid var(--rosa-medio);
+        }
+
+        .counter-number {
+            font-family: var(--fuente-titulo);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--vino-elegante);
+            line-height: 1.2;
+        }
+
+        .counter-label {
+            font-size: 0.85rem;
+            color: var(--rosa-fuerte);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .section-title {
@@ -246,7 +341,6 @@
             margin-bottom: 10px;
         }
 
-        /* FOTOS DENTRO DE LA LÍNEA DE TIEMPO */
         .timeline-img {
             width: 100%;
             max-height: 280px;
@@ -433,6 +527,10 @@
            ADAPTACIÓN A MÓVILES
            ========================================================= */
         @media (max-width: 768px) {
+            .counter-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
             .timeline {
                 padding-left: 20px;
             }
@@ -471,6 +569,9 @@
 </head>
 <body>
 
+    <!-- Contenedor de Corazones Cayendo -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
     <!-- Pantalla Inicial (Intro) -->
     <div class="intro-screen" id="introScreen">
         <div class="intro-content">
@@ -488,6 +589,17 @@
             <h1>Nuestra Historia</h1>
             <p>De todos los caminos posibles, me quedo con el nuestro una y mil veces.</p>
         </header>
+
+        <!-- Contador de Tiempo Juntos -->
+        <div class="counter-card reveal">
+            <h3>Llevamos juntos... ❤️</h3>
+            <div class="counter-grid">
+                <div class="counter-item"><span class="counter-number" id="days">0</span><span class="counter-label">Días</span></div>
+                <div class="counter-item"><span class="counter-number" id="hours">0</span><span class="counter-label">Horas</span></div>
+                <div class="counter-item"><span class="counter-number" id="minutes">0</span><span class="counter-label">Min</span></div>
+                <div class="counter-item"><span class="counter-number" id="seconds">0</span><span class="counter-label">Seg</span></div>
+            </div>
+        </div>
 
         <!-- Carta de Amor -->
         <section class="love-letter reveal">
@@ -656,7 +768,40 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             
-            // 1. PANTALLA INICIAL
+            // 1. GENERADOR DE CORAZONES CAYENDO
+            const heartsContainer = document.getElementById('heartsContainer');
+            const symbols = ['❤️', '💖', '💕', '💗', '💓'];
+
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('falling-heart');
+                heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                
+                // Posición horizontal aleatoria
+                heart.style.left = Math.random() * 100 + 'vw';
+                
+                // Duración de caída aleatoria (entre 5 y 10 segundos para que sea suave)
+                const fallDuration = Math.random() * 5 + 5;
+                // Duración de vaivén aleatoria
+                const swayDuration = Math.random() * 3 + 2;
+                
+                heart.style.animationDuration = `${fallDuration}s, ${swayDuration}s`;
+                
+                // Tamaño aleatorio de los corazones
+                heart.style.fontSize = (Math.random() * 1.2 + 0.8) + 'rem';
+
+                heartsContainer.appendChild(heart);
+
+                // Eliminar el corazón cuando termine la animación para no sobrecargar la memoria
+                setTimeout(() => {
+                    heart.remove();
+                }, fallDuration * 1000);
+            }
+
+            // Crear un corazón nuevo cada 400 milisegundos
+            setInterval(createHeart, 400);
+
+            // 2. PANTALLA INICIAL
             const introScreen = document.getElementById('introScreen');
             const openBtn = document.getElementById('openBtn');
 
@@ -671,7 +816,35 @@
                 });
             }
 
-            // 2. REVELADO CON SCROLL
+            // 3. CONTADOR DE TIEMPO JUNTOS (Desde el 22/11/2025)
+            const startDate = new Date('2025-11-22T00:00:00');
+
+            const updateCounter = () => {
+                const now = new Date();
+                const diff = now - startDate;
+
+                if (diff > 0) {
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                    const minutes = Math.floor((diff / 1000 / 60) % 60);
+                    const seconds = Math.floor((diff / 1000) % 60);
+
+                    document.getElementById('days').innerText = days;
+                    document.getElementById('hours').innerText = hours;
+                    document.getElementById('minutes').innerText = minutes;
+                    document.getElementById('seconds').innerText = seconds;
+                } else {
+                    document.getElementById('days').innerText = '0';
+                    document.getElementById('hours').innerText = '0';
+                    document.getElementById('minutes').innerText = '0';
+                    document.getElementById('seconds').innerText = '0';
+                }
+            };
+
+            setInterval(updateCounter, 1000);
+            updateCounter();
+
+            // 4. REVELADO CON SCROLL
             const revealElements = document.querySelectorAll('.reveal');
 
             const revealOnScroll = () => {
@@ -689,7 +862,7 @@
             window.addEventListener('scroll', revealOnScroll);
             revealOnScroll();
 
-            // 3. VISOR DE IMÁGENES (LIGHTBOX)
+            // 5. VISOR DE IMÁGENES (LIGHTBOX)
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightboxImage');
             const closeLightboxBtn = document.getElementById('closeLightbox');
