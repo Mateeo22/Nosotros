@@ -68,7 +68,7 @@
             height: 100vh;
             pointer-events: none;
             overflow: hidden;
-            z-index: 1; /* Detrás del contenido principal pero visible */
+            z-index: 1;
         }
 
         .falling-heart {
@@ -83,21 +83,13 @@
         }
 
         @keyframes fall {
-            0% {
-                transform: translateY(0vh);
-            }
-            100% {
-                transform: translateY(110vh);
-            }
+            0% { transform: translateY(0vh); }
+            100% { transform: translateY(110vh); }
         }
 
         @keyframes sway {
-            0%, 100% {
-                margin-left: 0px;
-            }
-            50% {
-                margin-left: 30px;
-            }
+            0%, 100% { margin-left: 0px; }
+            50% { margin-left: 30px; }
         }
 
         /* =========================================================
@@ -165,14 +157,14 @@
         }
 
         /* =========================================================
-           CONTENEDOR PRINCIPAL Y CONTADOR
+           CONTENEDOR PRINCIPAL
            ========================================================= */
         .container {
             max-width: 900px;
             margin: 0 auto;
             padding: 60px 20px 100px 20px;
             position: relative;
-            z-index: 2; /* Encima de los corazones */
+            z-index: 2;
         }
 
         .counter-card {
@@ -241,9 +233,6 @@
             border-radius: 2px;
         }
 
-        /* =========================================================
-           HEADER / BIENVENIDA
-           ========================================================= */
         .main-header {
             text-align: center;
             padding: 40px 0 20px 0;
@@ -280,6 +269,145 @@
 
         .love-letter p:last-child {
             margin-bottom: 0;
+        }
+
+        /* =========================================================
+           OPCIÓN 1: MAPA DE LA NOCHE ESTRELLADA
+           ========================================================= */
+        .starmap-card {
+            background: linear-gradient(180deg, #0b1021 0%, #1b264f 100%);
+            color: #ffffff;
+            padding: 40px 20px;
+            border-radius: var(--radio-card);
+            box-shadow: var(--sombra-card);
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .starmap-card h3 {
+            color: #f7d6d0;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .starmap-card p.subtitle {
+            color: #c0c9ee;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .starmap-wrapper {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto;
+            border-radius: 50%;
+            border: 3px solid rgba(232, 197, 200, 0.4);
+            box-shadow: 0 0 30px rgba(216, 138, 146, 0.2);
+            overflow: hidden;
+            background: #050814;
+        }
+
+        canvas#starCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .starmap-footer {
+            margin-top: 20px;
+            font-family: var(--fuente-titulo);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            color: #f7d6d0;
+        }
+
+        /* =========================================================
+           OPCIÓN 3: CANDADO Y MENSAJE SECRETO
+           ========================================================= */
+        .secret-box {
+            background: var(--blanco);
+            padding: 40px 30px;
+            border-radius: var(--radio-card);
+            box-shadow: var(--sombra-card);
+            margin-top: 60px;
+            text-align: center;
+            border: 2px dashed var(--rosa-medio);
+        }
+
+        .secret-box h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .secret-box p {
+            color: #665255;
+            font-size: 1rem;
+            margin-bottom: 25px;
+        }
+
+        .lock-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            transition: transform 0.4s ease;
+        }
+
+        .secret-input-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            max-width: 380px;
+            margin: 0 auto 15px auto;
+        }
+
+        .secret-input {
+            padding: 12px 18px;
+            border: 2px solid var(--rosa-medio);
+            border-radius: 30px;
+            font-size: 1rem;
+            width: 65%;
+            outline: none;
+            text-align: center;
+            font-family: var(--fuente-cuerpo);
+            transition: border-color 0.3s ease;
+        }
+
+        .secret-input:focus {
+            border-color: var(--vino-elegante);
+        }
+
+        .unlock-btn {
+            background: var(--vino-elegante);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .unlock-btn:hover {
+            background: var(--rosa-fuerte);
+        }
+
+        .secret-content {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            background: var(--rosa-soft);
+            border-radius: 16px;
+            text-align: left;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .secret-error {
+            color: #d9534f;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: none;
         }
 
         /* =========================================================
@@ -430,26 +558,21 @@
         }
 
         /* =========================================================
-           ANIMACIONES Y REVELADO (SCROLL REVEAL)
+           ANIMACIONES Y REVELADO
            ========================================================= */
         @keyframes introAppear {
-            from {
-                opacity: 0;
-                transform: translateY(30px) scale(0.95);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         @keyframes heartbeat {
-            0%, 100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.15);
-            }
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .reveal {
@@ -464,7 +587,7 @@
         }
 
         /* =========================================================
-           LIGHTBOX (VISOR DE FOTOS EN GRANDE)
+           LIGHTBOX
            ========================================================= */
         .lightbox {
             position: fixed;
@@ -527,43 +650,17 @@
            ADAPTACIÓN A MÓVILES
            ========================================================= */
         @media (max-width: 768px) {
-            .counter-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .timeline {
-                padding-left: 20px;
-            }
-
-            .timeline::before {
-                left: 0;
-            }
-
-            .timeline-item {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-
-            .timeline-item::before {
-                left: -27px;
-            }
-
-            .timeline-date {
-                text-align: left;
-                padding-top: 0;
-            }
-
-            .gallery {
-                grid-template-columns: 1fr;
-            }
-
-            .intro-content {
-                padding: 40px 20px;
-            }
-
-            .love-letter {
-                padding: 30px 20px;
-            }
+            .counter-grid { grid-template-columns: repeat(2, 1fr); }
+            .timeline { padding-left: 20px; }
+            .timeline::before { left: 0; }
+            .timeline-item { grid-template-columns: 1fr; gap: 10px; }
+            .timeline-item::before { left: -27px; }
+            .timeline-date { text-align: left; padding-top: 0; }
+            .gallery { grid-template-columns: 1fr; }
+            .intro-content { padding: 40px 20px; }
+            .love-letter { padding: 30px 20px; }
+            .secret-input-group { flex-direction: column; }
+            .secret-input { width: 100%; }
         }
     </style>
 </head>
@@ -608,6 +705,16 @@
             <p>Desde que elegimos arrancar de nuevo juntos, todo se volvió infinitamente más lindo. Gracias por cada sonrisa, por bancarme en todas y por regalarme los mejores momentos. Posta, sos lo mejor que me pasó.</p>
             <p><strong>Te amo con todo mi corazón.</strong></p>
         </section>
+
+        <!-- OPCIÓN 1: MAPA DE LA NOCHE ESTRELLADA -->
+        <div class="starmap-card reveal">
+            <h3>El Cielo de Nuestra Fecha ✨</h3>
+            <p class="subtitle">Así estaban alineadas las estrellas la noche del 22 de noviembre de 2025</p>
+            <div class="starmap-wrapper">
+                <canvas id="starCanvas" width="280" height="280"></canvas>
+            </div>
+            <div class="starmap-footer">22.11.2025 — Bajo este mismo cielo</div>
+        </div>
 
         <!-- Historia / Línea de Tiempo -->
         <h2 class="section-title reveal">El Camino Juntos</h2>
@@ -721,6 +828,23 @@
 
         </div>
 
+        <!-- OPCIÓN 3: MENSAJE SECRETO CON CANDADO DIGITAL -->
+        <div class="secret-box reveal">
+            <div class="lock-icon" id="lockIcon">🔒</div>
+            <h3>Mensaje Secreto Desbloqueable</h3>
+            <p>Ingresá nuestra fecha especial (DDMMAAAA o DD/MM/AAAA) para abrir el candado:</p>
+            <div class="secret-input-group">
+                <input type="text" class="secret-input" id="secretKey" placeholder="Ej: Tenes de saber boba">
+                <button class="unlock-btn" id="unlockBtn">Desbloquear</button>
+            </div>
+            <p class="secret-error" id="secretError">Fecha incorrecta... HDP😉</p>
+
+            <div class="secret-content" id="secretContent">
+                <h4>🎉 ¡Pase Secreto Desbloqueado!</h4>
+                <p style="margin-top:10px;">Si abriste esto significa que te acordás perfectamente de nuestra fecha. Quiero recordarte que pase lo que pase, sos mi lugar seguro y la persona con la que quiero compartir absolutamente todo.🎁❤️</p>
+            </div>
+        </div>
+
         <!-- Galería de Fotos del Final -->
         <h2 class="section-title reveal">Momentos Favoritos</h2>
 
@@ -776,29 +900,15 @@
                 const heart = document.createElement('div');
                 heart.classList.add('falling-heart');
                 heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
-                
-                // Posición horizontal aleatoria
                 heart.style.left = Math.random() * 100 + 'vw';
-                
-                // Duración de caída aleatoria (entre 5 y 10 segundos para que sea suave)
                 const fallDuration = Math.random() * 5 + 5;
-                // Duración de vaivén aleatoria
                 const swayDuration = Math.random() * 3 + 2;
-                
                 heart.style.animationDuration = `${fallDuration}s, ${swayDuration}s`;
-                
-                // Tamaño aleatorio de los corazones
                 heart.style.fontSize = (Math.random() * 1.2 + 0.8) + 'rem';
-
                 heartsContainer.appendChild(heart);
 
-                // Eliminar el corazón cuando termine la animación para no sobrecargar la memoria
-                setTimeout(() => {
-                    heart.remove();
-                }, fallDuration * 1000);
+                setTimeout(() => { heart.remove(); }, fallDuration * 1000);
             }
-
-            // Crear un corazón nuevo cada 400 milisegundos
             setInterval(createHeart, 400);
 
             // 2. PANTALLA INICIAL
@@ -809,16 +919,12 @@
                 openBtn.addEventListener('click', () => {
                     introScreen.style.opacity = '0';
                     introScreen.style.visibility = 'hidden';
-
-                    setTimeout(() => {
-                        introScreen.style.display = 'none';
-                    }, 800);
+                    setTimeout(() => { introScreen.style.display = 'none'; }, 800);
                 });
             }
 
-            // 3. CONTADOR DE TIEMPO JUNTOS (Desde el 22/11/2025)
+            // 3. CONTADOR DE TIEMPO JUNTOS
             const startDate = new Date('2025-11-22T00:00:00');
-
             const updateCounter = () => {
                 const now = new Date();
                 const diff = now - startDate;
@@ -840,13 +946,76 @@
                     document.getElementById('seconds').innerText = '0';
                 }
             };
-
             setInterval(updateCounter, 1000);
             updateCounter();
 
-            // 4. REVELADO CON SCROLL
-            const revealElements = document.querySelectorAll('.reveal');
+            // 4. GENERADOR DEL MAPA DE ESTRELLAS (CANVAS OPCIÓN 1)
+            const canvas = document.getElementById('starCanvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                const w = canvas.width;
+                const h = canvas.height;
 
+                // Dibujar fondo de espacio
+                ctx.fillStyle = "#070b19";
+                ctx.fillRect(0, 0, w, h);
+
+                // Dibujar constelaciones arbitrarias
+                const constellations = [
+                    [{x: 40, y: 50}, {x: 80, y: 70}, {x: 130, y: 60}, {x: 180, y: 90}],
+                    [{x: 70, y: 160}, {x: 110, y: 200}, {x: 170, y: 210}, {x: 220, y: 170}],
+                    [{x: 200, y: 80}, {x: 230, y: 120}, {x: 210, y: 160}]
+                ];
+
+                ctx.strokeStyle = "rgba(216, 138, 146, 0.35)";
+                ctx.lineWidth = 1;
+
+                constellations.forEach(points => {
+                    ctx.beginPath();
+                    ctx.moveTo(points[0].x, points[0].y);
+                    for (let i = 1; i < points.length; i++) {
+                        ctx.lineTo(points[i].x, points[i].y);
+                    }
+                    ctx.stroke();
+                });
+
+                // Dibujar 120 estrellas con brillos aleatorios
+                for (let i = 0; i < 120; i++) {
+                    const x = Math.random() * w;
+                    const y = Math.random() * h;
+                    const radius = Math.random() * 1.5;
+                    const alpha = Math.random() * 0.8 + 0.2;
+
+                    ctx.beginPath();
+                    ctx.arc(x, y, radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+                    ctx.fill();
+                }
+            }
+
+            // 5. LÓGICA DEL CANDADO Y MENSAJE SECRETO (OPCIÓN 3)
+            const unlockBtn = document.getElementById('unlockBtn');
+            const secretKey = document.getElementById('secretKey');
+            const secretError = document.getElementById('secretError');
+            const secretContent = document.getElementById('secretContent');
+            const lockIcon = document.getElementById('lockIcon');
+
+            if (unlockBtn) {
+                unlockBtn.addEventListener('click', () => {
+                    const val = secretKey.value.trim().replace(/\//g, '');
+                    if (val === '22112025' || val === '221125') {
+                        lockIcon.innerText = '🔓';
+                        lockIcon.style.transform = 'scale(1.2)';
+                        secretError.style.display = 'none';
+                        secretContent.style.display = 'block';
+                    } else {
+                        secretError.style.display = 'block';
+                    }
+                });
+            }
+
+            // 6. REVELADO CON SCROLL
+            const revealElements = document.querySelectorAll('.reveal');
             const revealOnScroll = () => {
                 const windowHeight = window.innerHeight;
                 const revealPoint = 80;
@@ -858,11 +1027,10 @@
                     }
                 });
             };
-
             window.addEventListener('scroll', revealOnScroll);
             revealOnScroll();
 
-            // 5. VISOR DE IMÁGENES (LIGHTBOX)
+            // 7. VISOR DE IMÁGENES (LIGHTBOX)
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightboxImage');
             const closeLightboxBtn = document.getElementById('closeLightbox');
@@ -874,14 +1042,12 @@
                 }
             };
 
-            // Abrir fotos de la galería
             document.querySelectorAll('.click-expand-card').forEach((card) => {
                 card.addEventListener('click', () => {
                     openLightbox(card.getAttribute('data-full'));
                 });
             });
 
-            // Abrir fotos de la línea de tiempo
             document.querySelectorAll('.timeline-img').forEach((img) => {
                 img.addEventListener('click', () => {
                     openLightbox(img.getAttribute('src'));
@@ -898,16 +1064,12 @@
             };
 
             if (closeLightboxBtn) closeLightboxBtn.addEventListener('click', closeLightbox);
-
             if (lightbox) {
                 lightbox.addEventListener('click', (e) => {
                     if (e.target === lightbox) closeLightbox();
                 });
-
                 document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-                        closeLightbox();
-                    }
+                    if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
                 });
             }
         });
