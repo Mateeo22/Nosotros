@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Vos ❤️</title>
+
+    <!-- Fuentes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           VARIABLES Y CONFIGURACIÓN BASE
+           ========================================================= */
+        :root {
+            --fuente-titulo: 'Playfair Display', Georgia, serif;
+            --fuente-cuerpo: 'DM Sans', system-ui, sans-serif;
+
+            --rosa-soft: #fbf5f5;
+            --rosa-medio: #e8c5c8;
+            --rosa-fuerte: #d88a92;
+            --vino-elegante: #4a2328;
+            --texto-oscuro: #2c1a1d;
+            --blanco: #ffffff;
+
+            --sombra-suave: 0 10px 30px rgba(74, 35, 40, 0.05);
+            --sombra-card: 0 15px 35px rgba(74, 35, 40, 0.08);
+            --sombra-hover: 0 20px 40px rgba(74, 35, 40, 0.15);
+
+            --radio-card: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fuente-cuerpo);
+            background-color: var(--rosa-soft);
+            color: var(--texto-oscuro);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .section-title {
+            font-family: var(--fuente-titulo);
+            color: var(--vino-elegante);
+            font-weight: 700;
+        }
+
+        /* =========================================================
+           PANTALLA DE INICIO (INTRO)
+           ========================================================= */
+        .intro-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-color: var(--rosa-soft);
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .intro-content {
+            text-align: center;
+            max-width: 500px;
+            padding: 50px 30px;
+            background: var(--blanco);
+            border-radius: var(--radio-card);
+            box-shadow: var(--sombra-card);
+            animation: introAppear 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        .intro-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            animation: heartbeat 1.8s infinite ease-in-out;
+        }
+
+        .intro-title {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .intro-subtitle {
+            font-size: 1.05rem;
+            color: #665255;
+            margin-bottom: 30px;
+        }
+
+        .open-btn {
+            background-color: var(--vino-elegante);
+            color: var(--blanco);
+            border: none;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-family: var(--fuente-cuerpo);
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(74, 35, 40, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .open-btn:hover {
+            background-color: var(--rosa-fuerte);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(216, 138, 146, 0.4);
+        }
+
+        /* =========================================================
+           CONTENEDOR PRINCIPAL
+           ========================================================= */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px 100px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin: 80px 0 40px 0;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: var(--rosa-fuerte);
+            margin: 12px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* =========================================================
+           HEADER / BIENVENIDA
+           ========================================================= */
+        .main-header {
+            text-align: center;
+            padding: 40px 0 20px 0;
+        }
+
+        .main-header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .main-header p {
+            font-size: 1.2rem;
+            color: var(--rosa-fuerte);
+            font-style: italic;
+        }
+
+        /* =========================================================
+           CARTA PRINCIPAL
+           ========================================================= */
+        .love-letter {
+            background: var(--blanco);
+            padding: 50px;
+            border-radius: var(--radio-card);
+            box-shadow: var(--sombra-card);
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .love-letter p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #3d2c2f;
+        }
+
+        .love-letter p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* =========================================================
+           TIMELINE (LÍNEA DE TIEMPO)
+           ========================================================= */
+        .timeline {
+            position: relative;
+            margin: 40px 0;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--rosa-medio);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            display: grid;
+            grid-template-columns: 130px 1fr;
+            gap: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--vino-elegante);
+            border: 3px solid var(--rosa-soft);
+            box-shadow: 0 0 0 3px var(--rosa-medio);
+        }
+
+        .timeline-date {
+            font-weight: 700;
+            color: var(--rosa-fuerte);
+            font-size: 0.95rem;
+            padding-top: 2px;
+        }
+
+        .timeline-content {
+            background: var(--blanco);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .timeline-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        /* FOTOS DENTRO DE LA LÍNEA DE TIEMPO */
+        .timeline-img {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-img:hover {
+            transform: scale(1.02);
+        }
+
+        .quote-box {
+            background-color: var(--rosa-soft);
+            border-left: 4px solid var(--rosa-fuerte);
+            padding: 12px 18px;
+            margin: 15px 0;
+            font-style: italic;
+            font-weight: 600;
+            color: var(--vino-elegante);
+            border-radius: 6px;
+            font-size: 1.05rem;
+        }
+
+        /* =========================================================
+           GALERÍA FINAL DE FOTOS
+           ========================================================= */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .photo-card {
+            background: var(--blanco);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--sombra-suave);
+            cursor: pointer;
+            position: relative;
+            height: 320px;
+            transition: all 0.4s ease;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .photo-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .photo-card span {
+            position: absolute;
+            z-index: 2;
+            left: 25px;
+            bottom: 25px;
+            color: var(--blanco);
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            transition: transform .3s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--sombra-hover);
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .photo-card:hover span {
+            transform: translateY(-3px);
+        }
+
+        /* =========================================================
+           ANIMACIONES Y REVELADO (SCROLL REVEAL)
+           ========================================================= */
+        @keyframes introAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================================
+           LIGHTBOX (VISOR DE FOTOS EN GRANDE)
+           ========================================================= */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(30, 20, 35, 0.85);
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: 18px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            object-fit: contain;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox.active img {
+            transform: scale(1);
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.8rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .close-lightbox:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.1);
+        }
+
+        /* =========================================================
+           ADAPTACIÓN A MÓVILES
+           ========================================================= */
+        @media (max-width: 768px) {
+            .timeline {
+                padding-left: 20px;
+            }
+
+            .timeline::before {
+                left: 0;
+            }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .timeline-item::before {
+                left: -27px;
+            }
+
+            .timeline-date {
+                text-align: left;
+                padding-top: 0;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .intro-content {
+                padding: 40px 20px;
+            }
+
+            .love-letter {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pantalla Inicial (Intro) -->
+    <div class="intro-screen" id="introScreen">
+        <div class="intro-content">
+            <div class="intro-icon">❤️</div>
+            <h1 class="intro-title">Para el amor de mi vida</h1>
+            <p class="intro-subtitle">Armé esto para armar un lindo repaso de todo lo que pasamos juntos...</p>
+            <button class="open-btn" id="openBtn">Abrir regalo</button>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="container">
+        
+        <header class="main-header reveal">
+            <h1>Nuestra Historia</h1>
+            <p>De todos los caminos posibles, me quedo con el nuestro una y mil veces.</p>
+        </header>
+
+        <!-- Carta de Amor -->
+        <section class="love-letter reveal">
+            <p>Hola mi amor,</p>
+            <p>Quería armarte esto para recordar un poco cómo empezó todo y cómo fuimos haciendo nuestro camino. Pasamos por de todo, idas y vueltas, pero al final la vida siempre nos terminó acomodando en el mismo lugar.</p>
+            <p>Desde que elegimos arrancar de nuevo juntos, todo se volvió infinitamente más lindo. Gracias por cada sonrisa, por bancarme en todas y por regalarme los mejores momentos. Posta, sos lo mejor que me pasó.</p>
+            <p><strong>Te amo con todo mi corazón.</strong></p>
+        </section>
+
+        <!-- Historia / Línea de Tiempo -->
+        <h2 class="section-title reveal">El Camino Juntos</h2>
+        
+        <div class="timeline">
+
+            <!-- Evento 1 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-date">30 de Marzo</div>
+                <div class="timeline-content">
+                    <h3>La primera vez que nos vimos</h3>
+                    <p>Ese día que nos vimos cara a cara por primera vez. Ni nos imaginábamos todo lo que se venía después.</p>
+                    <img class="timeline-img click-expand" src="https://i.postimg.cc/hjqgRFGT/primeravez.png" alt="30 de marzo">
+                </div>
+            </div>
+
+            <!-- Evento 2 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-date">13 de Abril</div>
+                <div class="timeline-content">
+                    <h3>Comida en El Molino</h3>
+                    <p>Fui a verte y terminamos comiendo con mis amigos y tus amigas ahí en El Molino. A partir de ahí no nos aguantamos y nos empezamos a ver seguido, cada 1 o 2 semanas sí o sí.</p>
+                </div>
+            </div>
+
+            <!-- Evento 3 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-date">16 de Junio</div>
+                <div class="timeline-content">
+                    <h3>Primera vez en tu casa</h3>
+                    <p>El día que fui por primera vez a tu casa. Paso a paso nos íbamos metiendo más en la vida del otro.</p>
+                </div>
+            </div>
+
+            <!-- Evento 4 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-date">16 de Agosto</div>
+                <div class="timeline-content">
+                    <h3>La propuesta</h3>
+                    <p>Te pedí de ser novios. Intenté que sea algo re lindo y que te tome por sorpresa. Bueno... ese mes capaz no salió todo tan bien 😬, pero las cosas no iban a quedar ahí.</p>
+                    <img class="timeline-img click-expand" src="https://i.postimg.cc/3wY9snTJ/novia.png" alt="Propuesta">
+                </div>
+            </div>
+
+            <!-- Evento 5 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-date">26 de Octubre</div>
+                <div class="timeline-content">
+                    <h3>El mensaje clave</h3>
+                    <p>Me cayó ese mensaje tuyo que me cambió el día por completo:</p>
+                    <div class="quote-box">"¿Y si te doy otra oportunidad?"</div>
+                    <p>A partir de ahí, supimos que era el momento de empezar a escribir nuestra historia en serio.</p>
+                </div>
+            </div>
+
+            <!-- Evento 6 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-date">3 de Noviembre</div>
+                <div class="timeline-content">
+                    <h3>Nos volvimos a ver</h3>
+                    <p>Después de un tiempo largo sin vernos, nos reencontramos y fue como si no hubiese pasado el tiempo.</p>
+                </div>
+            </div>
+
+            <!-- Evento 7 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-date">7 de Diciembre</div>
+                <div class="timeline-content">
+                    <h3>Viniste a mi casa</h3>
+                    <p>Primera vez que venías a mi casa. Ese día volvimos a ponernos de novios, pero con la tranquilidad de que esta vez era <strong>para siempre</strong>.</p>
+                    <img class="timeline-img click-expand" src="https://i.postimg.cc/L4wccK01/casa.png" alt="7 de diciembre">
+                </div>
+            </div>
+
+            <!-- Evento 8 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-date">22/11/2025</div>
+                <div class="timeline-content">
+                    <h3>Nuestra Fecha ❤️</h3>
+                    <p>La fecha que elegimos para marcar nuestro aniversario. Desde este día en adelante, todo lo que vivimos juntos fue sencillamente hermoso.</p>
+                </div>
+            </div>
+
+            <!-- Evento 9 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-date">19 de Diciembre</div>
+                <div class="timeline-content">
+                    <h3>Tu Egreso</h3>
+                    <p>Tu noche especial de egresados. Estabas demasiado hermosa y me encantó acompañarte en ese momento tan importante.</p>
+                </div>
+            </div>
+
+            <!-- Evento 10 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-date">14 de Febrero</div>
+                <div class="timeline-content">
+                    <h3>Minis vacaciones juntos</h3>
+                    <p>Nos fuimos de viaje unos días con mi familia. Unas vacaciones simples, relajándonos y disfrutando un montón.</p>
+                    <img class="timeline-img click-expand" src="https://i.postimg.cc/TYn4ByDt/vacaciones.png" alt="Vacaciones">
+                </div>
+            </div>
+
+            <!-- Evento 11 -->
+            <div class="timeline-item reveal">
+                <div class="timeline-date">Hoy y Siempre</div>
+                <div class="timeline-content">
+                    <h3>Lo que se viene</h3>
+                    <p>Pasaron mil cosas increíbles desde entonces: tu cumple, el mío, las juntadas con tu familia y la mía que cada vez son más lindas... Y esto recién empieza, estoy listo para seguir sumando recuerdos con vos ✨</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Galería de Fotos del Final -->
+        <h2 class="section-title reveal">Momentos Favoritos</h2>
+
+        <div class="gallery">
+            <div class="photo-card reveal click-expand-card" data-full="https://i.postimg.cc/6QhwKjGt/dondeempezotodo.png">
+                <img src="https://i.postimg.cc/6QhwKjGt/dondeempezotodo.png" alt="Recuerdo 1">
+                <span>Donde empezó todo</span>
+            </div>
+
+            <div class="photo-card reveal click-expand-card" data-full="https://i.postimg.cc/ZR7SBWcP/risas.png">
+                <img src="https://i.postimg.cc/ZR7SBWcP/risas.png" alt="Recuerdo 2">
+                <span>Las mejores risas</span>
+            </div>
+
+            <div class="photo-card reveal click-expand-card" data-full="https://i.postimg.cc/Kj1ynmpj/juntos.png">
+                <img src="https://i.postimg.cc/Kj1ynmpj/juntos.png" alt="Recuerdo 3">
+                <span>Por un milenio juntos</span>
+            </div>
+
+             <div class="photo-card reveal click-expand-card" data-full="https://i.postimg.cc/PJKnsPLw/momentos.png">
+                <img src="https://i.postimg.cc/PJKnsPLw/momentos.png" alt="Recuerdo 4">
+                <span>Momentos lindos</span>
+            </div>
+
+             <div class="photo-card reveal click-expand-card" data-full="https://i.postimg.cc/90sHbssD/cumple.png">
+                <img src="https://i.postimg.cc/90sHbssD/cumple.png" alt="Recuerdo 5">
+                <span>Mas Risas</span>
+            </div>
+
+             <div class="photo-card reveal click-expand-card" data-full="https://i.postimg.cc/wvJrH3rp/aerobeso.png">
+                <img src="https://i.postimg.cc/wvJrH3rp/aerobeso.png" alt="Recuerdo 6">
+                <span>Primeros besos</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Visor de Fotos Grande (Lightbox) -->
+    <div class="lightbox" id="lightbox">
+        <div class="close-lightbox" id="closeLightbox">&times;</div>
+        <img id="lightboxImage" src="" alt="Vista ampliada">
+    </div>
+
+    <!-- JavaScript Integrado -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. PANTALLA INICIAL
+            const introScreen = document.getElementById('introScreen');
+            const openBtn = document.getElementById('openBtn');
+
+            if (openBtn && introScreen) {
+                openBtn.addEventListener('click', () => {
+                    introScreen.style.opacity = '0';
+                    introScreen.style.visibility = 'hidden';
+
+                    setTimeout(() => {
+                        introScreen.style.display = 'none';
+                    }, 800);
+                });
+            }
+
+            // 2. REVELADO CON SCROLL
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const revealPoint = 80;
+
+                revealElements.forEach((el) => {
+                    const revealTop = el.getBoundingClientRect().top;
+                    if (revealTop < windowHeight - revealPoint) {
+                        el.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+
+            // 3. VISOR DE IMÁGENES (LIGHTBOX)
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImage');
+            const closeLightboxBtn = document.getElementById('closeLightbox');
+
+            const openLightbox = (src) => {
+                if (src && lightboxImg && lightbox) {
+                    lightboxImg.setAttribute('src', src);
+                    lightbox.classList.add('active');
+                }
+            };
+
+            // Abrir fotos de la galería
+            document.querySelectorAll('.click-expand-card').forEach((card) => {
+                card.addEventListener('click', () => {
+                    openLightbox(card.getAttribute('data-full'));
+                });
+            });
+
+            // Abrir fotos de la línea de tiempo
+            document.querySelectorAll('.timeline-img').forEach((img) => {
+                img.addEventListener('click', () => {
+                    openLightbox(img.getAttribute('src'));
+                });
+            });
+
+            const closeLightbox = () => {
+                if (lightbox) {
+                    lightbox.classList.remove('active');
+                    setTimeout(() => {
+                        if (lightboxImg) lightboxImg.setAttribute('src', '');
+                    }, 300);
+                }
+            };
+
+            if (closeLightboxBtn) closeLightboxBtn.addEventListener('click', closeLightbox);
+
+            if (lightbox) {
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) closeLightbox();
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                        closeLightbox();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
