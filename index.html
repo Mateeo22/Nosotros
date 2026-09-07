@@ -157,6 +157,54 @@
         }
 
         /* =========================================================
+           BOTONES FLOTANTES DE BESOS Y ABRAZOS
+           ========================================================= */
+        .floating-actions {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 1000;
+        }
+
+        .action-circle-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--vino-elegante);
+            color: var(--blanco);
+            border: 2px solid var(--rosa-medio);
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .action-circle-btn:hover {
+            transform: scale(1.15);
+            background: var(--rosa-fuerte);
+        }
+
+        .emoji-burst {
+            position: fixed;
+            font-size: 2.5rem;
+            pointer-events: none;
+            z-index: 10001;
+            animation: floatAndFade 2s ease-out forwards;
+        }
+
+        @keyframes floatAndFade {
+            0% { opacity: 1; transform: translateY(0) scale(0.5); }
+            50% { opacity: 0.9; transform: translateY(-100px) scale(1.2); }
+            100% { opacity: 0; transform: translateY(-200px) scale(1); }
+        }
+
+        /* =========================================================
            CONTENEDOR PRINCIPAL
            ========================================================= */
         .container {
@@ -272,7 +320,47 @@
         }
 
         /* =========================================================
-           OPCIÓN 1: MAPA DE LA NOCHE ESTRELLADA
+           SECCIÓN: PRÓXIMOS SUEÑOS
+           ========================================================= */
+        .dreams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .dream-card {
+            background: var(--blanco);
+            padding: 25px 20px;
+            border-radius: 16px;
+            box-shadow: var(--sombra-suave);
+            text-align: center;
+            border: 1px solid var(--rosa-medio);
+            transition: transform 0.3s ease;
+        }
+
+        .dream-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--rosa-fuerte);
+        }
+
+        .dream-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .dream-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .dream-card p {
+            font-size: 0.95rem;
+            color: #665255;
+        }
+
+        /* =========================================================
+           MAPA DE LA NOCHE ESTRELLADA
            ========================================================= */
         .starmap-card {
             background: linear-gradient(180deg, #0b1021 0%, #1b264f 100%);
@@ -325,7 +413,7 @@
         }
 
         /* =========================================================
-           OPCIÓN 3: CANDADO Y MENSAJE SECRETO
+           CANDADO Y MENSAJE SECRETO
            ========================================================= */
         .secret-box {
             background: var(--blanco);
@@ -661,6 +749,7 @@
             .love-letter { padding: 30px 20px; }
             .secret-input-group { flex-direction: column; }
             .secret-input { width: 100%; }
+            .floating-actions { bottom: 15px; right: 15px; }
         }
     </style>
 </head>
@@ -674,9 +763,15 @@
         <div class="intro-content">
             <div class="intro-icon">❤️</div>
             <h1 class="intro-title">Para el amor de mi vida</h1>
-            <p class="intro-subtitle">Armé esto para armar un lindo repaso de todo lo que pasamos juntos...</p>
+            <p class="intro-subtitle">Armé esto para recordar un poco todo lo que pasamos juntos...</p>
             <button class="open-btn" id="openBtn">Abrir regalo</button>
         </div>
+    </div>
+
+    <!-- Botones Flotantes de Beso y Abrazo Virtual -->
+    <div class="floating-actions">
+        <button class="action-circle-btn" id="kissBtn" title="Mandar un beso virtual">💋</button>
+        <button class="action-circle-btn" id="hugBtn" title="Mandar un abrazo virtual">🫂</button>
     </div>
 
     <!-- Contenido Principal -->
@@ -702,11 +797,12 @@
         <section class="love-letter reveal">
             <p>Hola mi amor,</p>
             <p>Quería armarte esto para recordar un poco cómo empezó todo y cómo fuimos haciendo nuestro camino. Pasamos por de todo, idas y vueltas, pero al final la vida siempre nos terminó acomodando en el mismo lugar.</p>
-            <p>Desde que elegimos arrancar de nuevo juntos, todo se volvió infinitamente más lindo. Gracias por cada sonrisa, por bancarme en todas y por regalarme los mejores momentos. Posta, sos lo mejor que me pasó.</p>
+            <p>Desde que elegimos arrancar de nuevo juntos, todo se volvió infinitamente más lindo. Gracias por cada sonrisa, por bancarme en todas y por regarla de amor todos los días. Posta, sos lo mejor que me pasó.</p>
             <p><strong>Te amo con todo mi corazón.</strong></p>
         </section>
 
-        <!-- OPCIÓN 1: MAPA DE LA NOCHE ESTRELLADA -->
+
+        <!-- MAPA DE LA NOCHE ESTRELLADA -->
         <div class="starmap-card reveal">
             <h3>El Cielo de Nuestra Fecha ✨</h3>
             <p class="subtitle">Así estaban alineadas las estrellas la noche del 22 de noviembre de 2025</p>
@@ -828,20 +924,20 @@
 
         </div>
 
-        <!-- OPCIÓN 3: MENSAJE SECRETO CON CANDADO DIGITAL -->
+        <!-- CANDADO Y MENSAJE SECRETO -->
         <div class="secret-box reveal">
             <div class="lock-icon" id="lockIcon">🔒</div>
             <h3>Mensaje Secreto Desbloqueable</h3>
             <p>Ingresá nuestra fecha especial (DDMMAAAA o DD/MM/AAAA) para abrir el candado:</p>
             <div class="secret-input-group">
-                <input type="text" class="secret-input" id="secretKey" placeholder="Ej: Tenes de saber boba">
+                <input type="text" class="secret-input" id="secretKey" placeholder="Ej: 22112025">
                 <button class="unlock-btn" id="unlockBtn">Desbloquear</button>
             </div>
-            <p class="secret-error" id="secretError">Fecha incorrecta... HDP😉</p>
+            <p class="secret-error" id="secretError">Fecha incorrecta... ¡Probá con la de nuestro aniversario! 😉</p>
 
             <div class="secret-content" id="secretContent">
                 <h4>🎉 ¡Pase Secreto Desbloqueado!</h4>
-                <p style="margin-top:10px;">Si abriste esto significa que te acordás perfectamente de nuestra fecha. Quiero recordarte que pase lo que pase, sos mi lugar seguro y la persona con la que quiero compartir absolutamente todo.🎁❤️</p>
+                <p style="margin-top:10px;">Si abriste esto significa que te acordás perfectamente de nuestra fecha. Quiero recordarte que pase lo que pase, sos mi lugar seguro y la persona con la que quiero compartir absolutamente todo. ¡Promesa de regalo/sorpresa extra válida por haber abierto el candado! 🎁❤️</p>
             </div>
         </div>
 
@@ -880,6 +976,27 @@
             </div>
         </div>
 
+         <!-- SECCIÓN: NUESTROS PRÓXIMOS SUEÑOS -->
+        <h2 class="section-title reveal">Nuestros Próximos Sueños ✨</h2>
+        <div class="dreams-grid reveal">
+            <div class="dream-card">
+                <div class="dream-icon">🏡</div>
+                <h3>Vivir Juntos</h3>
+                <p>Armar nuestro propio espacio, levantarnos todos los días juntos y diseñar nuestro hogar paso a paso.</p>
+            </div>
+            <div class="dream-card">
+                <div class="dream-icon">✈️</div>
+                <h3>Irnos de Viaje Solos</h3>
+                <p>Escaparnos a un lugar nuevo, recorrer paisajes hermosos y desconectar del mundo juntos.</p>
+            </div>
+            <div class="dream-card">
+                <div class="dream-icon">👨‍👩‍👧</div>
+                <h3>Tener una Familia</h3>
+                <p>Construir un futuro bien firme, lleno de amor, tranquilidad y cumpliendo cada una de nuestras metas.</p>
+            </div>
+        </div>
+
+
     </div>
 
     <!-- Visor de Fotos Grande (Lightbox) -->
@@ -890,6 +1007,9 @@
 
     <!-- JavaScript Integrado -->
     <script>
+        // ⚠️ INGRESA TU NÚMERO DE TELÉFONO ACÁ CON CÓDIGO DE PAÍS (Ej para Argentina: "5491112345678")
+        const TU_NUMERO = "2478463751";
+
         document.addEventListener('DOMContentLoaded', () => {
             
             // 1. GENERADOR DE CORAZONES CAYENDO
@@ -911,7 +1031,7 @@
             }
             setInterval(createHeart, 400);
 
-            // 2. PANTALLA INICIAL
+            // 2. PANTALLA INICIAL + NOTIFICACIÓN POR WHATSAPP AL ABRIR
             const introScreen = document.getElementById('introScreen');
             const openBtn = document.getElementById('openBtn');
 
@@ -920,10 +1040,35 @@
                     introScreen.style.opacity = '0';
                     introScreen.style.visibility = 'hidden';
                     setTimeout(() => { introScreen.style.display = 'none'; }, 800);
+
+                    // Redirección/Aviso automático a WhatsApp
+                    if(TU_NUMERO && TU_NUMERO !== "2478463751") {
+                        const mensaje = encodeURIComponent("¡Hola mi amor! ❤️ abri la página web que me armaste y ya la estoy leyendo porque soy una maricona 🥰");
+                        window.open(`https://wa.me/${TU_NUMERO}?text=${mensaje}`, '_blank');
+                    }
                 });
             }
 
-            // 3. CONTADOR DE TIEMPO JUNTOS
+            // 3. BOTONES DE BESOS Y ABRAZOS VIRTUALES
+            function triggerEmojiBurst(emoji) {
+                for (let i = 0; i < 15; i++) {
+                    setTimeout(() => {
+                        const el = document.createElement('div');
+                        el.classList.add('emoji-burst');
+                        el.innerText = emoji;
+                        el.style.left = (Math.random() * 80 + 10) + 'vw';
+                        el.style.bottom = (Math.random() * 30 + 10) + 'vh';
+                        document.body.appendChild(el);
+
+                        setTimeout(() => { el.remove(); }, 2000);
+                    }, i * 100);
+                }
+            }
+
+            document.getElementById('kissBtn').addEventListener('click', () => triggerEmojiBurst('💋'));
+            document.getElementById('hugBtn').addEventListener('click', () => triggerEmojiBurst('🫂'));
+
+            // 4. CONTADOR DE TIEMPO JUNTOS
             const startDate = new Date('2025-11-22T00:00:00');
             const updateCounter = () => {
                 const now = new Date();
@@ -949,18 +1094,16 @@
             setInterval(updateCounter, 1000);
             updateCounter();
 
-            // 4. GENERADOR DEL MAPA DE ESTRELLAS (CANVAS OPCIÓN 1)
+            // 5. GENERADOR DEL MAPA DE ESTRELLAS
             const canvas = document.getElementById('starCanvas');
             if (canvas) {
                 const ctx = canvas.getContext('2d');
                 const w = canvas.width;
                 const h = canvas.height;
 
-                // Dibujar fondo de espacio
                 ctx.fillStyle = "#070b19";
                 ctx.fillRect(0, 0, w, h);
 
-                // Dibujar constelaciones arbitrarias
                 const constellations = [
                     [{x: 40, y: 50}, {x: 80, y: 70}, {x: 130, y: 60}, {x: 180, y: 90}],
                     [{x: 70, y: 160}, {x: 110, y: 200}, {x: 170, y: 210}, {x: 220, y: 170}],
@@ -979,7 +1122,6 @@
                     ctx.stroke();
                 });
 
-                // Dibujar 120 estrellas con brillos aleatorios
                 for (let i = 0; i < 120; i++) {
                     const x = Math.random() * w;
                     const y = Math.random() * h;
@@ -993,7 +1135,7 @@
                 }
             }
 
-            // 5. LÓGICA DEL CANDADO Y MENSAJE SECRETO (OPCIÓN 3)
+            // 6. LÓGICA DEL CANDADO Y MENSAJE SECRETO
             const unlockBtn = document.getElementById('unlockBtn');
             const secretKey = document.getElementById('secretKey');
             const secretError = document.getElementById('secretError');
@@ -1014,7 +1156,7 @@
                 });
             }
 
-            // 6. REVELADO CON SCROLL
+            // 7. REVELADO CON SCROLL
             const revealElements = document.querySelectorAll('.reveal');
             const revealOnScroll = () => {
                 const windowHeight = window.innerHeight;
@@ -1030,7 +1172,7 @@
             window.addEventListener('scroll', revealOnScroll);
             revealOnScroll();
 
-            // 7. VISOR DE IMÁGENES (LIGHTBOX)
+            // 8. VISOR DE IMÁGENES (LIGHTBOX)
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightboxImage');
             const closeLightboxBtn = document.getElementById('closeLightbox');
